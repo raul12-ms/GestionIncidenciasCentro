@@ -7,7 +7,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Getter @Setter @Builder @NoArgsConstructor @AllArgsConstructor
-@Entity
+@Entity // Indica que la clase es una entidad y debe ser creada en la BD.
 public class Incidencia {
 
     @Id

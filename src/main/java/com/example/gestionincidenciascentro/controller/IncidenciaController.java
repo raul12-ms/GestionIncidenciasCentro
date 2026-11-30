@@ -80,26 +80,4 @@ public class IncidenciaController {
     }
 
 
-//    @PreAuthorize("hasAnyRole('USER','SECRETARIA','ADMIN')")
-//    @GetMapping("/cursos/{cursoId}/incidencias")
-//    public ResponseEntity<List<Incidencia>> findByCurso(@PathVariable Long cursoId) {
-//        return incidenciaService.findByCurso(cursoId)
-//                .map(ResponseEntity::ok) // Devuelve 200 OK con la lista de matrículas del curso
-//                .orElseGet(() -> ResponseEntity.notFound().build()); // Devuelve 404 Not Found si el curso no existe
-//    }
-//
-//    @PreAuthorize("hasAnyRole('USER','SECRETARIA','ADMIN')")
-//    @GetMapping("/alumnos/{alumnoId}/incidencias")
-//    public ResponseEntity<List<Incidencia>> findByAlumno(@PathVariable Long alumnoId) {
-//        return incidenciaService.findByAlumno(alumnoId)
-//                .map(ResponseEntity::ok)  // Devuelve 200 OK con la lista de matrículas del alumno
-//                .orElseGet(() -> ResponseEntity.notFound().build()); // Devuelve 404 Not Found si el alumno no existe
-//    }
-//
-//    @PreAuthorize("hasAnyRole('USER','SECRETARIA','ADMIN')")
-//    @GetMapping("/incidencias/resumen")
-//    public ResponseEntity<?> getIncidenciasResumen() {
-//        return ResponseEntity.ok(incidenciaService.getIncidenciasResumen()); // Devuelve 200 OK con el resumen de matrículas
-//    }
-
 }

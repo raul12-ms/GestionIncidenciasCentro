@@ -33,9 +33,8 @@ public class Usuario implements UserDetails {
     private String apellidos;
     @JsonIgnore // Nunca devolver el hash de la contraseña en una respuesta JSON
     private String password;
-    @NotBlank(message = "El rol es obligatorio")
-    @Pattern(regexp = "USER|TECNICO|ADMIN", message = "Rol no admitido")
-    private String rol;
+//    @NotBlank(message = "El rol es obligatorio")
+//    @Pattern(regexp = "USER|TECNICO|ADMIN", message = "Rol no admitido")
     private String roles;
     private LocalDate fechaNacimiento;
     private Boolean activo; // para controlar si el usuario está activo o no (p. ej. para bloquearlo sin borrarlo de la BD)

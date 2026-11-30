@@ -48,7 +48,7 @@ public class JwtService {
         // Construir el token JWT
         JwtBuilder builder = Jwts.builder()
                 .subject(authentication.getName())  // Email del usuario
-                .issuer("App-Matriculas")       // Quién emite el token
+                .issuer("App-Incidencias")       // Quién emite el token
                 .issuedAt(new Date())           // Cuándo se creó
                 .expiration(new Date(System.currentTimeMillis() + expirationMillis)) // Cuándo expira
                 .claim("roles", roles);         // Roles del usuario

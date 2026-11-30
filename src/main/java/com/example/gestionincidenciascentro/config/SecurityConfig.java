@@ -47,6 +47,8 @@ public class SecurityConfig {
             // evalúa en orden y la primera que coincide se aplica.
             .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/auth/**").permitAll()  // /auth/login y /auth/register son públicos
+                    // Para poder acceder a la API desde el frontend, hay que permitir estas rutas públicas (index.html, app.js, styles.css)
+                    .requestMatchers("/", "/index.html", "/app.js", "/styles.css").permitAll()
                     .requestMatchers("/error").permitAll()   // para ver errores reales (practica común)
                     .requestMatchers("/usuarios/**").hasRole("ADMIN")  // Solo ADMIN puede acceder a /usuarios/**
                     .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")  // específica: ANTES que la general
@@ -70,14 +72,14 @@ public class SecurityConfig {
             );
 
         return http.build();
-    }
+}
 
     @Bean
     public JwtDecoder jwtDecoder() {
         // Valida la firma con la clave secreta
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtService.getSecretKey()).build();
         // Valida además la expiración y que el token lo haya emitido nuestra API
-        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("App-Matriculas"));
+        decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer("App-Incidencias"));
         return decoder;
     }
 

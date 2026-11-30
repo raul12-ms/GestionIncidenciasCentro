@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+// @RestControllerAdvice se encarga de capturar excepciones lanzadas por los controladores y devolver respuestas HTTP adecuadas.
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

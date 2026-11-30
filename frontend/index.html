@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Incidencias del centro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Incidencias del centro, inicio">
+      <span class="brand-mark" aria-hidden="true">IC</span>
+      <span>Incidencias<span class="brand-muted"> del centro</span></span>
+    </a>
+    <div class="topbar-actions">
+      <label class="api-field" for="api-url">
+        <span>API</span>
+        <input id="api-url" type="url" value="http://localhost:8080" aria-label="Dirección base de la API">
+      </label>
+      <button id="logout-button" class="button button-outline hidden" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GESTIÓN DEL CENTRO</p>
+        <h1>Incidencias, bajo control.</h1>
+        <p class="hero-copy">Registra problemas y consulta su estado desde un mismo lugar.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true"><span>✓</span></div>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+    <section id="auth-section" class="auth-layout">
+      <div class="panel auth-intro">
+        <p class="eyebrow">ACCESO A LA PLATAFORMA</p>
+        <h2>Bienvenido</h2>
+        <p>Inicia sesión para gestionar tus incidencias. Si todavía no tienes cuenta, puedes registrarte en unos segundos.</p>
+        <div class="secure-note"><span aria-hidden="true">●</span> Acceso protegido mediante JWT</div>
+      </div>
+
+      <div class="panel auth-forms">
+        <div class="tab-list" role="tablist" aria-label="Acceso o registro">
+          <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Iniciar sesión</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Crear cuenta</button>
+        </div>
+        <form id="login-panel" class="form-grid" role="tabpanel" aria-labelledby="login-tab">
+          <label class="field full"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field full"><span>Contraseña</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary full" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-panel" class="form-grid hidden" role="tabpanel" aria-labelledby="register-tab">
+          <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" required></label>
+          <label class="field"><span>Apellidos</span><input name="apellidos" autocomplete="family-name"></label>
+          <label class="field full"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Fecha de nacimiento <small>(opcional)</small></span><input name="fechaNacimiento" type="date"></label>
+          <label class="field"><span>Contraseña <small>(mín. 4 caracteres)</small></span><input name="password" type="password" minlength="4" autocomplete="new-password" required></label>
+          <p class="form-hint full">Las cuentas nuevas se crean con el rol básico. Los roles privilegiados solo los asigna un administrador.</p>
+          <button class="button button-primary full" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">TU ESPACIO</p>
+          <h2>Hola, <span id="user-name">usuario</span></h2>
+        </div>
+        <span id="role-badge" class="role-badge"></span>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel create-panel">
+          <div class="panel-heading">
+            <div class="icon-tile" aria-hidden="true">＋</div>
+            <div><h3>Nueva incidencia</h3><p>Cuéntanos qué ha ocurrido.</p></div>
+          </div>
+          <form id="incident-form" class="form-grid">
+            <label class="field full"><span>Título</span><input name="titulo" maxlength="255" placeholder="Ej. Proyector del aula 2 no enciende" required></label>
+            <label class="field full"><span>Descripción</span><textarea name="descripcion" maxlength="255" rows="4" placeholder="Añade los detalles que puedan ayudar..." required></textarea></label>
+            <button class="button button-primary full" type="submit">Enviar incidencia <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section class="panel incidents-panel">
+          <div class="panel-heading list-heading">
+            <div>
+              <p class="eyebrow">SEGUIMIENTO</p>
+              <h3>Incidencias</h3>
+              <p id="incidents-description">Tus incidencias aparecerán aquí.</p>
+            </div>
+            <button id="refresh-button" class="button button-outline button-small" type="button" aria-label="Actualizar incidencias">↻ <span>Actualizar</span></button>
+          </div>
+          <div id="incidents-list" class="incidents-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section id="admin-panel" class="panel admin-panel hidden">
+        <div class="panel-heading list-heading">
+          <div>
+            <p class="eyebrow">ADMINISTRACIÓN</p>
+            <h3>Usuarios y roles</h3>
+            <p>Solo un administrador puede consultar usuarios y cambiar sus roles.</p>
+          </div>
+          <button id="refresh-users-button" class="button button-outline button-small" type="button">↻ <span>Actualizar</span></button>
+        </div>
+        <div id="users-list" class="users-list"></div>
+      </section>
+    </section>
+    <footer>Las comprobaciones de permisos siempre se realizan en la API.</footer>
+  </main>
+</body>
+</html>
