@@ -10,10 +10,8 @@ import java.util.Optional;
 @Repository
 public interface IncidenciaRepository  extends JpaRepository<Incidencia, Long> {
 
-    // SELECT ... WHERE autor.email = ?    el listado de un USER
     List<Incidencia> findByAutorEmail(String email);
 
-    // SELECT ... WHERE id = ? AND autor.email = ?    una incidencia SOLO si es suya
     Optional<Incidencia> findByIdAndAutorEmail(Long id, String email);
 
 }

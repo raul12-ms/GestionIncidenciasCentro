@@ -272,7 +272,8 @@ async function changeIncidentState(id, status) {
   try {
     await api(`/incidencias/${encodeURIComponent(id)}/estado`, {
       method: "PATCH",
-      body: JSON.stringify(status)
+      // El backend espera el DTO EstadoRequest: {"estado":"EN_PROCESO"} (no un string suelto)
+      body: JSON.stringify({ estado: status })
     });
     showNotice("Estado actualizado.", "success");
     await loadIncidents();
@@ -339,8 +340,9 @@ function renderUsers(users) {
       try {
         await api(`/usuarios/${encodeURIComponent(user.id)}/roles`, {
           method: "PATCH",
-          headers: { "Content-Type": "text/plain" },
-          body: select.value
+          // El backend espera el DTO RolRequest en JSON: {"rol":"TECNICO"}.
+          // api() ya pone Content-Type: application/json (con text/plain daría 415)
+          body: JSON.stringify({ rol: select.value })
         });
         showNotice(`Rol actualizado para ${user.email}.`, "success");
         await loadUsers();

@@ -20,15 +20,6 @@ public class IncidenciaService {
 
     /*
      * Inyección de dependencias: SIEMPRE por constructor con atributos private final.
-     * Formas equivalentes de hacerlo:
-     *   1) Constructor escrito a mano (este). Si la clase tiene un único constructor,
-     *      Spring lo usa automáticamente: NO hace falta poner @Autowired.
-     *   2) @RequiredArgsConstructor de Lombok: genera este mismo constructor con los campos final
-     *      (es lo que usan SecurityConfig y AuthController).
-     *   3) @Autowired sobre el atributo (inyección por campo):
-     *          @Autowired private IncidenciaRepository incidenciaRepository;
-     *      Funciona, pero NO se recomienda: el campo no puede ser final, la dependencia queda
-     *      oculta y la clase no se puede instanciar en un test sin Spring.
      */
     public IncidenciaService(IncidenciaRepository incidenciaRepository, UsuarioRepository usuarioRepository) {
         this.incidenciaRepository = incidenciaRepository;
@@ -121,30 +112,4 @@ public class IncidenciaService {
         return true;
     }
 
-
-//    public Optional<List<Incidencia>> findByCurso(Long cursoId) {
-//        if (!cursoRepository.existsById(cursoId)) {
-//            return Optional.empty();
-//        }
-//        return Optional.of(incidenciaRepository.findByCursoId(cursoId));
-//    }
-//
-//    public Optional<List<Incidencia>> findByAlumno(Long alumnoId) {
-//        if (!alumnoRepository.existsById(alumnoId)) {
-//            return Optional.empty();
-//        }
-//        return Optional.of(incidenciaRepository.findByAlumnoId(alumnoId));
-//    }
-
-    // [REVISIÓN] Aquí findAll() SÍ es correcto: no filtramos en Java, solo transformamos
-    // cada entidad en un DTO. El anti-patrón es findAll() + for/if para FILTRAR.
-//    public List<IncidenciaResumenResponse> getIncidenciasResumen() {
-//        return incidenciaRepository.findAll().stream()
-//                .map(incidenciaRepository -> IncidenciaResumenResponse.builder()
-//                        .nombreAlumno(incidenciaRepository.getAlumno().getNombre())
-//                        .nombreCurso(incidenciaRepository.getCurso().getNombre())
-//                        .idIncidencia(incidenciaRepository.getId())
-//                        .build())
-//                .toList();
-//    }
 }

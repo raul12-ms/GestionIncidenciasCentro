@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 
-// TODO: Deberia de usar este DTO para recibir el rol en el cuerpo de la petición PATCH /usuarios/{id}/roles
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

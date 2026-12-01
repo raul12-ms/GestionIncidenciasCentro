@@ -1,6 +1,7 @@
 package com.example.gestionincidenciascentro.controller;
 
 
+import com.example.gestionincidenciascentro.DTO.EstadoRequest;
 import com.example.gestionincidenciascentro.DTO.IncidenciaRequest;
 import com.example.gestionincidenciascentro.DTO.IncidenciaResponse;
 import com.example.gestionincidenciascentro.entity.Incidencia;
@@ -60,11 +61,13 @@ public class IncidenciaController {
                 .orElseGet(() -> ResponseEntity.notFound().build()); // Devuelve 404 Not Found si el autor no existe
     }
 
+
+    // @Valid va junto al @RequestBody: valida el DTO (@NotNull). En un @PathVariable no hace nada
     // PATCH: http://localhost:8080/incidencias/{id}/estado -> cambia el estado de la incidencia con el id especificado.
     @PreAuthorize("hasAnyRole('ADMIN', 'TECNICO')") // Solo ADMIN y TECNICO pueden cambiar el estado de una incidencia
-    @PatchMapping("/incidencias/{id}/estado")   // @Valid
-    public ResponseEntity<IncidenciaResponse> modifyEstado(@PathVariable Long id, @RequestBody Incidencia.Estado estado) {
-        return incidenciaService.modifyEstado(id, estado)
+    @PatchMapping("/incidencias/{id}/estado")
+    public ResponseEntity<IncidenciaResponse> modifyEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest request) {
+        return incidenciaService.modifyEstado(id, request.getEstado())
                 .map(ResponseEntity::ok) // Devuelve 200 OK con la incidencia modificada
                 .orElseGet(() -> ResponseEntity.notFound().build()); // Devuelve 404 Not Found si no se encuentra la incidencia
     }

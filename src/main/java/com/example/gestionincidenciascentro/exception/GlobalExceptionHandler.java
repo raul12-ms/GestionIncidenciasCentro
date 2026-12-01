@@ -27,11 +27,10 @@ public class GlobalExceptionHandler {
     }
 
 
-    /*
-     * ¡OJO para el Ejercicio! NO añadas aquí un @ExceptionHandler(Exception.class) genérico:
-     * capturaría también la AccessDeniedException que lanza @PreAuthorize y devolvería 500 en lugar
-     * de 403 Forbidden. Ahora mismo esa excepción no la captura nadie aquí y Spring Security responde 403.
-     */
+
+    // No capturamos Exception.class ni RuntimeException.class ni Throwable.class, porque capturaríamos también
+    // la AccessDeniedException que lanza @PreAuthorize y devolveríamos 500 en lugar de 403 Forbidden.
+    // Ahora mismo esa excepción no la captura nadie aquí y Spring Security responde 403
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleMethodArgumentNotValid(MethodArgumentNotValidException exception) {
         Map<String, String> errors = new LinkedHashMap<>();

@@ -7,8 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 
-// TODO: Deberia usar este DTO para cambiar el estado de una incidencia,
-// en lugar de pasar directamente Incidencia.Estado en el cuerpo de la petición.
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

@@ -164,16 +164,51 @@ Incluye en el `README.md`:
 
 ## Mi Respuesta (Para Pensar)
 ### Si un administrador cambia el rol de un usuario mientras este conserva un JWT válido, ¿qué permisos tendrá ese usuario hasta que vuelva a iniciar sesión? ¿Por qué?
-_Ese usuario mantendra los permisos del rol con el que se genero el token hasta que inicie sesión de nuevo._
+_Respuesta corta: Ese usuario mantendra los permisos del rol con el que se genero el token hasta que inicie sesión de nuevo._
 
-_Conserva los permisos antiguos hasta que inicie sesión de nuevo o caduque el token (24 h), momento en que tendrá que hacer login. La API es stateless: los roles se copian en el token al hacer login, y en cada petición JwtAuthenticationConverter los lee del claim roles, sin consultar la BD. El token no se puede modificar porque está firmado. El riesgo mayor es al quitar permisos: un ADMIN degradado sigue siendo ADMIN hasta 24 h._
+_Respuesta larga: Mantendrá los permisos del rol que tenía cuando hizo login, hasta que inicie sesión otra vez o caduque el
+token (24 h). Esto pasa porque la API es stateless: los roles se guardan en el token al hacer login y, en cada 
+petición, Spring los lee del claim roles sin consultar la base de datos. Además, el token está firmado, 
+así que nadie puede cambiarle los roles. Lo más peligroso es cuando se quitan permisos: un ADMIN al que se 
+le quita el rol puede seguir actuando como ADMIN hasta que caduque su token._
 
 ### Investiga y compara posibles soluciones para que el cambio de permisos se aplique de forma inmediata sin obligar al usuario a volver a iniciar sesión. Explica las ventajas y los inconvenientes de cada alternativa y propón cuál utilizarías.
 
-_Leer los roles de la BD en cada petición	Sencilla; también detecta usuarios desactivados	Una consulta por petición; se pierde parte de lo stateless	Inmediata -> Sí_
+_Tras investigar y comparar varias alternativas, he visto cuatro posibles soluciones para que los 
+cambios de permisos se apliquen de forma inmediata sin obligar al usuario a volver a iniciar sesión:_
 
-_El token solo identificaría al usuario (sub), y sus roles se leerían de la BD en cada petición. Es la más sencilla, es inmediata en ambos sentidos (dar y quitar permisos) y, para un centro educativo, una consulta por petición es asumible. Con mucho tráfico añadiría una caché, que habría que vaciar al cambiar un rol._
+1. Leer los roles de la base de datos en cada petición. El token solo sirve para saber quién es el usuario 
+(su email) y los roles se buscan en la BD.
 
+    - Ventajas: el cambio se aplica al momento, tanto al dar permisos como al quitarlos, y es fácil de hacer.
+    Además, si se desactiva un usuario, se nota enseguida.
+    - Inconvenientes: hay una consulta a la BD en cada petición, y la API deja de ser stateless del todo.
+
+2. Token de corta duración + refresh token. El token dura unos minutos y, cuando caduca, el frontend 
+pide otro con un refresh token. Al generar el nuevo se leen los roles actuales.
+
+    - Ventajas: se consulta poco la BD.
+    - Inconvenientes: no es inmediato (hay que esperar a que caduque el token) y hace falta más código para guardar 
+    y proteger el refresh token.
+
+3. Versión de permisos. El usuario tiene en la BD un número de versión que se incluye en el token. 
+Al cambiar su rol, la versión sube; si el token trae una versión antigua, se rechaza y el frontend pide 
+otro con un refresh token.
+
+    - Ventajas: los tokens antiguos dejan de valer al momento.
+    - Inconvenientes: también hay una consulta por petición y además necesita refresh token.
+
+4. Lista negra de tokens. Se guardan los tokens anulados y se rechazan.
+
+    - Ventajas: la anulación es inmediata.
+    - Inconvenientes: hay que guardar y consultar esa lista y, sin refresh token, obliga al usuario a volver a 
+    iniciar sesión, que es justo lo que se quiere evitar.
+
+_Mi propuesta: yo creo que usaría la primera, leer los roles de la BD en cada petición. 
+Por lo que he visto y consultado es la más sencilla de las que no obligan a volver a hacer login,
+y la única que es inmediata sin necesitar un refresh token. 
+Además para este caso, que es un centro educativo, una consulta por petición no debería ser un problema. 
+Si hubiera muchos usuarios, sería buena idea añadir una caché._
 
 
 

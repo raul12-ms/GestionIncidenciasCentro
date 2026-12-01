@@ -54,7 +54,6 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")  // específica: ANTES que la general
                     .requestMatchers(HttpMethod.PATCH, "/incidencias/**").hasAnyRole("TECNICO", "ADMIN")
                     //.requestMatchers("/usuarios/miperfil").authenticated()  // Cualquier usuario autenticado puede acceder a su perfil
-                    //.requestMatchers(HttpMethod.DELETE,"/usuarios/{usuarioId}/detalle-usuario").hasAnyRole("ADMIN", "DIRECTOR","JEFATURA","SECRETARIA") // Solo ADMIN, DIRECTOR, JEFATURA y SECRETARIA pueden eliminar detalle de usuario
                     .anyRequest().authenticated()  // Todas las demás rutas requieren autenticación (siempre la última)
             )
 
