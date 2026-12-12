@@ -61,7 +61,9 @@ public class JwtService {
         }
 
         return builder
-                .signWith(secretKey)  // Firmar con la clave secreta
+                // Firmar SIEMPRE con HS256: es el algoritmo que espera el NimbusJwtDecoder de SecurityConfig.
+                .signWith(secretKey, Jwts.SIG.HS256)
+                // Sin indicarlo, JJWT elige según la longitud de la clave (>=48 bytes -> HS384, >=64 -> HS512) y el decoder rechaza el token (401)
                 .compact(); // Genera el token en formato String
     }
 
