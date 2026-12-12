@@ -1,0 +1,7 @@
+# Archivos que NO se envían a Docker al construir la imagen
+target/
+.git/
+.idea/
+*.iml
+video.zip
+video/
